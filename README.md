@@ -22,13 +22,25 @@ filenames marked `[KEEP]` and files with `.exe`, `.iso`, `.zip`, `.rar`, or
 
 ### Oasis Backup
 
-Creates timestamped **local** copies of your Obsidian vault. Review the vault
-and backup paths in the script before running it.
+Creates a uniquely named snapshot of your Obsidian vault under the local
+backup root. The defaults are `F:\Workspace\Oasis` for the vault and
+`F:\Workspace\backups` for the backup root. Override those paths for your machine.
 
-> **Cloud warning:** The current script uses [rclone sync](https://rclone.org/commands/rclone_sync/)
-> to mirror the latest local copy into `MyCloud:Oasis_Backups`. It may remove
-> destination files absent from the latest copy. This is not cloud snapshot
-> history. Do not point the script at a folder with files you want to retain.
+Start with a local-only run (replace the example paths):
+
+```powershell
+.\Oasis_Backup\backup_oasis.ps1 -OasisDir 'D:\Example\Oasis' -BackupRoot 'D:\Example\Backups' -LocalOnly
+```
+
+Without `-LocalOnly`, the script copies the snapshot to its own subfolder
+under `MyCloud:Oasis_Backups` using `rclone copy --immutable`. Set `-CloudRoot`
+to use a different configured rclone destination. The script does not prune
+older snapshots or existing files left by the previous mirror setup.
+
+If the upload fails, the script exits with an error and keeps the completed
+local snapshot. A failed upload may leave a partial remote snapshot. To restore,
+copy the contents of a completed snapshot into a separate folder and verify it
+before replacing any live vault files.
 
 ## Requirements
 
