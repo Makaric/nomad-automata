@@ -6,34 +6,29 @@ PowerShell automation scripts for digital nomads. Keep your machine clean, your 
 
 ### Wasteland Sweeper
 
-Cleans stale files from your Downloads folder.
+Recursively scans `E:\download` by default for files last modified more than
+14 days ago. Set `-TargetDir` to the exact folder you want to inspect.
+
+Start with a preview. Replace the example path with yours:
 
 ```powershell
-# Preview what would be deleted (safe)
-.\Wasteland_Sweeper\sweeper.ps1 -DryRun
-
-# Delete files older than 14 days
-.\Wasteland_Sweeper\sweeper.ps1
-
-# Custom age threshold
-.\Wasteland_Sweeper\sweeper.ps1 -MaxAgeDays 7
+.\Wasteland_Sweeper\sweeper.ps1 -TargetDir 'D:\Example\Downloads' -MaxAgeDays 14 -DryRun
 ```
 
-**Safety features:**
-- `-DryRun` flag — always preview before deleting
-- `[KEEP]` tag — add `[KEEP]` to any filename to make it immune to sweeping
-- Configurable `-TargetDir` and `-MaxAgeDays`
+Review the target and listed files. Only rerun without `-DryRun` if you want
+to delete them; the script does not move files to the Recycle Bin. It skips
+filenames marked `[KEEP]` and files with `.exe`, `.iso`, `.zip`, `.rar`, or
+`.pdf` extensions.
 
 ### Oasis Backup
 
-Creates timestamped local backups of your Obsidian vault and syncs to cloud via rclone.
+Creates timestamped **local** copies of your Obsidian vault. Review the vault
+and backup paths in the script before running it.
 
-```powershell
-.\Oasis_Backup\backup_oasis.ps1
-```
-
-- Local backup to `F:\Workspace\backups\Oasis_YYYY-MM-DD_HH-mm\`
-- Cloud sync via `rclone` (configure your remote as `MyCloud`)
+> **Cloud warning:** The current script uses [rclone sync](https://rclone.org/commands/rclone_sync/)
+> to mirror the latest local copy into `MyCloud:Oasis_Backups`. It may remove
+> destination files absent from the latest copy. This is not cloud snapshot
+> history. Do not point the script at a folder with files you want to retain.
 
 ## Requirements
 
